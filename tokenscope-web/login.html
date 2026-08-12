@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PromptIQ Login</title>
+
+    <style>
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+:root{
+    --bg:#030712;
+    --surface:rgba(10,20,50,0.7);
+    --border:rgba(0,200,255,0.2);
+    --cyan:#00c8ff;
+    --cyan-glow:rgba(0,200,255,0.25);
+    --electric:#00ffe1;
+    --text:#d8f6ff;
+    --text-dim:rgba(220,240,255,0.6);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background: var(--bg);
+    color: var(--text);
+    font-family:'JetBrains Mono', monospace;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    position:relative;
+}
+
+/* GRID BACKGROUND */
+body::before{
+    content:'';
+    position:absolute;
+    inset:0;
+
+    background-image:
+        linear-gradient(rgba(0,200,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,200,255,0.03) 1px, transparent 1px);
+
+    background-size:60px 60px;
+}
+
+/* AMBIENT GLOW */
+body::after{
+    content:'';
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:var(--cyan);
+    border-radius:50%;
+    filter:blur(140px);
+    opacity:0.12;
+    top:-120px;
+    right:-120px;
+}
+
+/* CARD */
+.box{
+    width:420px;
+
+    background:rgba(10,20,50,0.55);
+
+    border:1px solid var(--border);
+
+    backdrop-filter:blur(25px);
+
+    border-radius:22px;
+
+    padding:45px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    box-shadow:
+        0 0 30px rgba(0,0,0,0.5),
+        0 0 40px rgba(0,200,255,0.08);
+
+    animation:fadeUp 0.8s ease;
+}
+
+/* TOP BORDER GLOW */
+.box::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    height:1px;
+
+    background:linear-gradient(
+        90deg,
+        transparent,
+        var(--cyan),
+        transparent
+    );
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.logo{
+    font-family:'Orbitron', sans-serif;
+    font-size:2rem;
+    font-weight:900;
+    text-align:center;
+    margin-bottom:10px;
+
+    background:linear-gradient(
+        135deg,
+        var(--cyan),
+        var(--electric)
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.subtitle{
+    text-align:center;
+    color:var(--text-dim);
+    font-size:0.8rem;
+    margin-bottom:35px;
+    line-height:1.7;
+}
+
+/* INPUTS */
+.input-group{
+    margin-bottom:18px;
+}
+
+.input-label{
+    font-size:0.7rem;
+    letter-spacing:0.12em;
+    color:var(--cyan);
+    margin-bottom:8px;
+    text-transform:uppercase;
+}
+
+input{
+    width:100%;
+
+    padding:14px 16px;
+
+    background:rgba(0,10,30,0.8);
+
+    border:1px solid rgba(0,200,255,0.15);
+
+    border-radius:10px;
+
+    color:var(--text);
+
+    outline:none;
+
+    font-family:'JetBrains Mono', monospace;
+
+    transition:0.25s;
+}
+
+input:focus{
+    border-color:var(--cyan);
+
+    box-shadow:
+        0 0 0 3px var(--cyan-glow),
+        0 0 20px rgba(0,200,255,0.12);
+}
+
+input::placeholder{
+    color:rgba(255,255,255,0.25);
+}
+
+/* BUTTONS */
+.button-group{
+    display:flex;
+    gap:12px;
+    margin-top:28px;
+}
+
+button{
+    flex:1;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-family:'Orbitron', sans-serif;
+
+    font-size:0.72rem;
+
+    letter-spacing:0.12em;
+
+    transition:0.25s;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+/* LOGIN BUTTON */
+.login-btn{
+    background:linear-gradient(
+        135deg,
+        var(--cyan),
+        var(--electric)
+    );
+
+    color:#001018;
+
+    box-shadow:
+        0 0 20px rgba(0,200,255,0.2);
+}
+
+.login-btn:hover{
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 0 30px rgba(0,200,255,0.35);
+}
+
+/* REGISTER BUTTON */
+.register-btn{
+    background:transparent;
+
+    color:var(--cyan);
+
+    border:1px solid rgba(0,200,255,0.3);
+}
+
+.register-btn:hover{
+    background:rgba(0,200,255,0.08);
+
+    box-shadow:
+        0 0 20px rgba(0,200,255,0.12);
+}
+
+/* FOOTER */
+.footer-text{
+    text-align:center;
+    margin-top:30px;
+    font-size:0.68rem;
+    color:rgba(255,255,255,0.35);
+    line-height:1.8;
+}
+
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <div class="logo">
+        PROMPTIQ
+    </div>
+
+    <div class="subtitle">
+        Edge-Hybrid, ML Intelligence Platform<br>
+        Secure Authentication Gateway
+    </div>
+
+    <div class="input-group">
+        <div class="input-label">Username</div>
+        <input id="username" placeholder="Enter username">
+    </div>
+
+    <div class="input-group">
+        <div class="input-label">Password</div>
+        <input id="password" type="password" placeholder="Enter password">
+    </div>
+
+    <div class="button-group">
+
+        <button class="login-btn" onclick="login()">
+            LOGIN
+        </button>
+
+        <button class="register-btn" onclick="register()">
+            REGISTER
+        </button>
+
+    </div>
+
+    <div class="footer-text">
+        Powered by FastAPI × ML × Edge AI
+    </div>
+
+</div>
+
+<script>
+
+const API = "http://localhost:8000";
+
+// 🔐 LOGIN
+async function login() {
+
+    const u = document.getElementById("username").value;
+
+    const p = document.getElementById("password").value;
+
+    if (!u || !p) {
+
+        alert("Enter username & password");
+
+        return;
+    }
+
+    try {
+
+        const res = await fetch(API + "/login", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                prompt: u + ":" + p
+            })
+        });
+
+        const data = await res.json();
+
+        if (data.access_token) {
+
+            localStorage.setItem(
+                "token",
+                data.access_token
+            );
+
+            window.location.href = "index.html";
+
+        } else {
+
+            alert(data.error || "Login failed");
+        }
+
+    } catch (e) {
+
+        alert("Server not running");
+    }
+}
+
+// 📝 REGISTER
+async function register() {
+
+    const u = document.getElementById("username").value;
+
+    const p = document.getElementById("password").value;
+
+    if (!u || !p) {
+
+        alert("Enter username & password");
+
+        return;
+    }
+
+    try {
+
+        const res = await fetch(API + "/register", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                prompt: u + ":" + p
+            })
+        });
+
+        const data = await res.json();
+
+        alert(data.message || data.error);
+
+    } catch (e) {
+
+        alert("Server not running");
+    }
+}
+
+</script>
+
+</body>
+</html>
