@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PromptIQ Login</title>
 
     <style>
@@ -65,7 +67,7 @@ body::after{
 
 /* CARD */
 .box{
-    width:420px;
+    width:min(420px, 92vw);
 
     background:rgba(10,20,50,0.55);
 
@@ -264,10 +266,130 @@ button{
     line-height:1.8;
 }
 
-    </style>
+    
+/* ===== THEME SWITCH ===== */
+.theme-switch{
+    flex:none; width:58px; height:30px; padding:0;
+    border:1px solid rgba(0,160,210,0.5); border-radius:100px;
+    background:rgba(0,200,255,0.12); cursor:pointer;
+    position:relative; overflow:hidden;
+}
+.theme-switch::before{ content:'☀️  🌙'; position:absolute; inset:0; font-size:12px; line-height:28px; white-space:pre; text-align:center; word-spacing:4px; }
+.theme-switch::after{
+    content:''; position:absolute; top:3px; left:3px; width:22px; height:22px;
+    border-radius:50%; background:#00c8ff; box-shadow:0 0 10px rgba(0,200,255,0.7);
+    transform:translateX(28px); transition:transform 0.25s;
+}
+:root[data-theme="light"] .theme-switch::after{ transform:translateX(0); background:#fff; box-shadow:0 1px 5px rgba(0,40,80,0.35); }
+.theme-switch:focus-visible{ outline:2px solid #00c8ff; outline-offset:3px; }
+
+.theme-switch{ position:fixed; top:20px; right:20px; z-index:10; }
+:root[data-theme="light"]{
+    --bg:#eef5fb; --border:rgba(0,110,160,0.25); --cyan:#006f9e; --cyan-glow:rgba(0,140,200,0.2);
+    --electric:#007a68; --text:#0c2233; --text-dim:rgba(12,34,51,0.72);
+}
+:root[data-theme="light"] .box{ background:rgba(255,255,255,0.85); box-shadow:0 10px 40px rgba(0,60,100,0.12); }
+:root[data-theme="light"] input{ background:#fff; border-color:rgba(0,110,160,0.3); }
+:root[data-theme="light"] input:focus{ border-color:var(--cyan); }
+:root[data-theme="light"] input::placeholder{ color:rgba(12,34,51,0.45); }
+:root[data-theme="light"] .login-btn{ background:linear-gradient(135deg,#00c8ff,#00ffe1); }
+:root[data-theme="light"] .register-btn{ border-color:rgba(0,110,160,0.45); }
+:root[data-theme="light"] .footer-text{ color:rgba(12,34,51,0.6); }
+
+/* ===== TEXT COLOR PER THEME ===== */
+:root:not([data-theme="light"]){ --text:#ffffff; --text-dim:rgba(255,255,255,0.75); --text-faint:rgba(255,255,255,0.5); }
+:root[data-theme="light"]{ --text:#000000; --text-dim:rgba(0,0,0,0.75); --text-faint:rgba(0,0,0,0.6); }
+.footer-text{ color:var(--text-dim) !important; }
+#chatInput{ color:var(--text) !important; }
+
+/* ===== MOTION + LOADING ===== */
+@keyframes rise{ from{ opacity:0; transform:translateY(16px);} to{ opacity:1; transform:none;} }
+@keyframes spin{ to{ transform:rotate(360deg);} }
+button:active:not(:disabled){ scale:0.97; }
+button.is-busy{ opacity:0.75; cursor:progress; }
+button.is-busy::before{ content:''; display:inline-block; width:11px; height:11px; margin-right:8px; vertical-align:-1px; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; animation:spin 0.7s linear infinite; }
+
+body{ overflow-x:hidden; overflow-y:auto; padding:70px 0 24px; }
+body::before, body::after{ position:fixed; pointer-events:none; }
+body::after{ animation:float 14s ease-in-out infinite alternate; }
+@keyframes float{ to{ transform:translate(-120px,90px);} }
+.box > *{ animation:rise 0.5s ease backwards; }
+.box > :nth-child(2){ animation-delay:0.08s; }
+.box > :nth-child(3){ animation-delay:0.16s; }
+.box > :nth-child(4){ animation-delay:0.24s; }
+.box > :nth-child(5){ animation-delay:0.32s; }
+.box > :nth-child(n+6){ animation-delay:0.4s; }
+.form-message{ margin-top:18px; padding:10px 14px; border-radius:10px; border:1px solid; font-size:0.75rem; line-height:1.6; text-align:center; overflow-wrap:anywhere; }
+.form-message:empty{ display:none; }
+.box > .form-message{ animation-delay:0s; animation-duration:0.25s; }
+.form-message.error{ color:#ff5c73; border-color:rgba(255,61,90,0.45); }
+.form-message.success{ color:var(--electric); border-color:var(--electric); }
+:root[data-theme="light"] .form-message.error{ color:#b3122f; }
+.box.shake{ animation:shake 0.35s ease; }
+@keyframes shake{ 25%{ transform:translateX(-8px);} 75%{ transform:translateX(8px);} }
+input{ font-size:1rem; }
+@media (max-width:420px){ .box{ padding:30px 22px; } .button-group{ flex-direction:column; } }
+@media (prefers-reduced-motion: reduce){ *,*::before,*::after{ animation-duration:0.01ms !important; animation-delay:0s !important; animation-iteration-count:1 !important; transition:none !important; } }
+
+/* ===== 3D BUTTONS ===== */
+:is(.btn,.nav-tab,.copy-btn,.login-btn,.register-btn){
+    --depth:5px; --edge:rgba(0,120,170,0.65); --rx:0deg; --ry:0deg;
+    transform:perspective(500px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(0) !important;
+    box-shadow:0 var(--depth) 0 var(--edge), 0 calc(var(--depth) + 6px) 14px rgba(0,20,50,0.3) !important;
+    transition:transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s, color 0.2s !important;
+}
+:is(.nav-tab,.copy-btn){ --depth:3px; }
+.btn-danger, .logout-btn{ --edge:rgba(190,30,60,0.55); }
+:is(.btn,.nav-tab,.copy-btn,.login-btn,.register-btn):hover:not(:disabled){
+    transform:perspective(500px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-3px) !important;
+    box-shadow:0 calc(var(--depth) + 2px) 0 var(--edge), 0 calc(var(--depth) + 12px) 22px rgba(0,120,190,0.35) !important;
+}
+:is(.btn,.nav-tab,.copy-btn,.login-btn,.register-btn):active:not(:disabled){
+    transform:perspective(500px) translateY(var(--depth)) !important;
+    box-shadow:0 0 0 var(--edge), 0 2px 6px rgba(0,20,50,0.3) !important;
+}
+
+/* ===== 3D BACKGROUND (light mode only) ===== */
+.bg3d{ display:none; position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; perspective:800px; }
+:root[data-theme="light"] .bg3d{ display:block; }
+.floor{ position:absolute; left:-50%; bottom:-12%; width:200%; height:55%; transform-origin:50% 100%; transform:rotateX(68deg); overflow:hidden;
+    -webkit-mask-image:linear-gradient(transparent,#000 60%); mask-image:linear-gradient(transparent,#000 60%); }
+.floor::before{ content:''; position:absolute; inset:-60px 0 0; animation:floorMove 2.5s linear infinite;
+    background-image:linear-gradient(rgba(0,111,158,0.3) 1px,transparent 1px), linear-gradient(90deg,rgba(0,111,158,0.3) 1px,transparent 1px); background-size:60px 60px; }
+@keyframes floorMove{ to{ transform:translateY(60px);} }
+.cube{ position:absolute; width:var(--s); height:var(--s); transform-style:preserve-3d; animation:tumble var(--t) linear infinite; }
+.cube i{ position:absolute; inset:0; border:1.5px solid rgba(0,130,185,0.4); background:linear-gradient(135deg,rgba(0,200,255,0.16),rgba(140,90,255,0.12));
+    transform:rotateY(var(--y,0deg)) rotateX(var(--x,0deg)) translateZ(calc(var(--s) / 2)); }
+.cube i:nth-child(2){ --y:90deg; } .cube i:nth-child(3){ --y:180deg; } .cube i:nth-child(4){ --y:-90deg; }
+.cube i:nth-child(5){ --x:90deg; } .cube i:nth-child(6){ --x:-90deg; }
+@keyframes tumble{ from{ transform:translateY(0) rotateX(-20deg) rotateY(0);} 50%{ transform:translateY(-40px) rotateX(160deg) rotateY(180deg);} to{ transform:translateY(0) rotateX(340deg) rotateY(360deg);} }
+@media (max-width:600px){ .cube{ scale:0.6; } }
+.box{ z-index:1; }
+
+/* ===== 3D BACKGROUND in dark mode too ===== */
+.bg3d{ display:block; }
+:root:not([data-theme="light"]) .cube i{ border-color:rgba(0,200,255,0.35); background:linear-gradient(135deg,rgba(0,200,255,0.09),rgba(157,92,255,0.08)); }
+:root:not([data-theme="light"]) .floor::before{ background-image:linear-gradient(rgba(0,200,255,0.22) 1px,transparent 1px), linear-gradient(90deg,rgba(0,200,255,0.22) 1px,transparent 1px); }
+</style>
+<script>
+try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}
+</script>
 </head>
 
 <body>
+
+<div class="bg3d" aria-hidden="true">
+  <div class="floor"></div>
+  <div class="cube" style="left:8%;top:18%;--s:70px;--t:22s"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="cube" style="left:84%;top:22%;--s:100px;--t:30s"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="cube" style="left:14%;top:68%;--s:110px;--t:34s"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="cube" style="left:78%;top:70%;--s:60px;--t:18s"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="cube" style="left:48%;top:6%;--s:40px;--t:26s"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="cube" style="left:92%;top:48%;--s:45px;--t:20s"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+
+
+<button type="button" class="theme-switch" id="themeSwitch" role="switch" aria-label="Light mode" title="Switch light / dark mode"></button>
 
 <div class="box">
 
@@ -302,8 +424,10 @@ button{
 
     </div>
 
+    <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
+
     <div class="footer-text">
-        Powered by FastAPI × ML × Edge AI
+        A Tool For Daily Use
     </div>
 
 </div>
@@ -311,6 +435,13 @@ button{
 <script>
 
 const API = "http://localhost:8000";
+
+// Enter key logs in
+["username", "password"].forEach(id =>
+    document.getElementById(id).addEventListener("keydown", e => {
+        if (e.key === "Enter") login();
+    })
+);
 
 // 🔐 LOGIN
 async function login() {
@@ -321,7 +452,7 @@ async function login() {
 
     if (!u || !p) {
 
-        alert("Enter username & password");
+        showMessage("Enter username & password");
 
         return;
     }
@@ -354,12 +485,12 @@ async function login() {
 
         } else {
 
-            alert(data.error || "Login failed");
+            showMessage(data.error || "Login failed");
         }
 
     } catch (e) {
 
-        alert("Server not running");
+        showMessage("Server not running");
     }
 }
 
@@ -372,7 +503,14 @@ async function register() {
 
     if (!u || !p) {
 
-        alert("Enter username & password");
+        showMessage("Enter username & password");
+
+        return;
+    }
+
+    if (u.includes(":") || p.includes(":")) {
+
+        showMessage("Username and password cannot contain ':'");
 
         return;
     }
@@ -394,15 +532,77 @@ async function register() {
 
         const data = await res.json();
 
-        alert(data.message || data.error);
+        showMessage(data.message || data.error, !data.error);
 
     } catch (e) {
 
-        alert("Server not running");
+        showMessage("Server not running");
     }
 }
 
 </script>
 
+<script>
+(function () {
+    const root = document.documentElement;
+    const sw = document.getElementById("themeSwitch");
+    const sync = () => sw.setAttribute("aria-checked", root.dataset.theme === "light");
+    sw.addEventListener("click", () => {
+        const light = root.dataset.theme !== "light";
+        if (light) root.dataset.theme = "light"; else delete root.dataset.theme;
+        try { localStorage.setItem("theme", light ? "light" : "dark"); } catch (e) {}
+        sync();
+    });
+    sync();
+})();
+</script>
+<script>
+function showMessage(text, ok) {
+    const msg = document.getElementById("formMessage");
+    const box = document.querySelector(".box");
+    msg.className = "form-message " + (ok ? "success" : "error");
+    msg.textContent = text;
+    box.classList.remove("shake");
+    if (!ok) { void box.offsetWidth; box.classList.add("shake"); }
+}
+
+// Loading state: lock both buttons while a request is running
+let busy = false;
+["login", "register"].forEach(name => {
+    const run = window[name];
+    const btn = document.querySelector("." + name + "-btn");
+    window[name] = async function () {
+        if (busy) return;
+        busy = true;
+        document.getElementById("formMessage").textContent = "";
+        document.querySelectorAll(".button-group button").forEach(b => b.disabled = true);
+        btn.classList.add("is-busy");
+        try { await run(); }
+        finally {
+            busy = false;
+            btn.classList.remove("is-busy");
+            document.querySelectorAll(".button-group button").forEach(b => b.disabled = false);
+        }
+    };
+});
+</script>
+<script>
+// 3D tilt: buttons lean toward the pointer
+(function () {
+    const sel = ".btn,.nav-tab,.copy-btn,.login-btn,.register-btn";
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.addEventListener("pointermove", e => {
+        const b = e.target.closest(sel);
+        if (!b || b.disabled) return;
+        const r = b.getBoundingClientRect();
+        b.style.setProperty("--ry", ((e.clientX - r.left) / r.width - 0.5) * 24 + "deg");
+        b.style.setProperty("--rx", (0.5 - (e.clientY - r.top) / r.height) * 24 + "deg");
+    });
+    document.addEventListener("pointerout", e => {
+        const b = e.target.closest(sel);
+        if (b && !b.contains(e.relatedTarget)) { b.style.removeProperty("--rx"); b.style.removeProperty("--ry"); }
+    });
+})();
+</script>
 </body>
 </html>
