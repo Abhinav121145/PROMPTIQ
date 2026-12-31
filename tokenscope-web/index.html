@@ -390,6 +390,7 @@
     font-weight: 700; color: #fff;
     margin-bottom: 4px;
     line-height: 1;
+    white-space: nowrap; overflow: hidden;
   }
   .metric-val.green { color: var(--green); text-shadow: 0 0 15px rgba(0,255,157,0.4); }
   .metric-val.amber { color: var(--amber); text-shadow: 0 0 15px rgba(255,183,0,0.4); }
@@ -509,7 +510,7 @@
     color: var(--text-dim); margin-bottom: 12px;
   }
   .rag-bar {
-    display: flex; height: 28px; border-radius: 6px; overflow: hidden;
+    display: flex; gap: 3px; height: 32px; border-radius: 6px; overflow: hidden;
     border: 1px solid var(--border);
   }
   .rag-seg {
@@ -517,11 +518,12 @@
     font-family: var(--font-mono); font-size: 0.62rem;
     letter-spacing: 0.06em; transition: flex 0.6s ease;
     white-space: nowrap; overflow: hidden;
+    min-width: max-content; padding: 0 10px; /* small parts stay readable */
   }
   .rag-seg.sys { background: rgba(157,92,255,0.3); color: var(--purple); }
   .rag-seg.ctx { background: rgba(0,200,255,0.2); color: var(--cyan); }
   .rag-seg.qry { background: rgba(0,255,225,0.2); color: var(--electric); }
-  .rag-legend { display: flex; gap: 20px; margin-top: 8px; }
+  .rag-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px; }
   .rag-legend-item {
     display: flex; align-items: center; gap: 6px;
     font-family: var(--font-mono); font-size: 0.65rem;
@@ -663,24 +665,6 @@
     margin: 36px 0;
   }
 
-  /* API URL CONFIG */
-  .config-row {
-    display: flex; align-items: center; gap: 12px;
-    margin-bottom: 24px;
-    background: rgba(0,10,30,0.5);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 14px;
-  }
-  .config-label { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-faint); white-space: nowrap; }
-  .config-input {
-    flex: 1; background: transparent; border: none; outline: none;
-    font-family: var(--font-mono); font-size: 0.82rem;
-    color: var(--cyan);
-  }
-  .config-input::placeholder { color: var(--text-faint); }
-  .config-status { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
-
   /* SCROLLBAR */
   ::-webkit-scrollbar { width: 5px; height: 5px; }
   ::-webkit-scrollbar-track { background: transparent; }
@@ -691,9 +675,151 @@
     .metrics-grid { grid-template-columns: 1fr 1fr; }
     .nav-tabs { display: none; }
   }
+
+/* ===== THEME SWITCH ===== */
+.theme-switch{
+    flex:none; width:58px; height:30px; padding:0;
+    border:1px solid rgba(0,160,210,0.5); border-radius:100px;
+    background:rgba(0,200,255,0.12); cursor:pointer;
+    position:relative; overflow:hidden;
+}
+.theme-switch::before{ content:'☀️  🌙'; position:absolute; inset:0; font-size:12px; line-height:28px; white-space:pre; text-align:center; word-spacing:4px; }
+.theme-switch::after{
+    content:''; position:absolute; top:3px; left:3px; width:22px; height:22px;
+    border-radius:50%; background:#00c8ff; box-shadow:0 0 10px rgba(0,200,255,0.7);
+    transform:translateX(28px); transition:transform 0.25s;
+}
+:root[data-theme="light"] .theme-switch::after{ transform:translateX(0); background:#fff; box-shadow:0 1px 5px rgba(0,40,80,0.35); }
+.theme-switch:focus-visible{ outline:2px solid #00c8ff; outline-offset:3px; }
+
+.nav-tabs{ margin-left:auto; }
+.nav-inner .theme-switch{ margin-left:16px; }
+:root[data-theme="light"]{
+    --bg:#eef5fb; --bg2:#e2eef8; --surface:rgba(255,255,255,0.82); --surface2:rgba(255,255,255,0.6);
+    --border:rgba(0,110,160,0.22); --border-bright:rgba(0,110,160,0.5);
+    --cyan:#006f9e; --cyan-dim:rgba(0,111,158,0.5); --cyan-glow:rgba(0,140,200,0.12);
+    --electric:#007a68; --amber:#8a5a00; --red:#c4163a; --green:#007544; --purple:#6b30c9;
+    --text:#0c2233; --text-dim:rgba(12,34,51,0.72); --text-faint:rgba(12,34,51,0.6);
+}
+:root[data-theme="light"] nav{ background:rgba(238,245,251,0.88); }
+:root[data-theme="light"] .hero h1 .line1,
+:root[data-theme="light"] .metric-val:not(.green):not(.amber):not(.cyan){ color:var(--text); }
+:root[data-theme="light"] :is(.prompt-input,.metric-card,.viz-area,.response-box,.history-card,.compare-metric-card,#chatInput){ background:#fff !important; }
+:root[data-theme="light"] #chatInput{ color:var(--text) !important; border-color:var(--border) !important; }
+:root[data-theme="light"] .compare-metric-card.winner-card{ background:#eefaf4 !important; }
+:root[data-theme="light"] :is(.toast,.viz-word .score-tip){ background:#fff; box-shadow:0 6px 20px rgba(0,60,100,0.15); }
+:root[data-theme="light"] .btn-primary{ background:linear-gradient(135deg,#00c8ff,#00ffe1); }
+:root[data-theme="light"] .logout-btn{ color:var(--red); }
+:root[data-theme="light"] .cmp-row{ border-bottom-color:rgba(12,34,51,0.08); }
+
+/* ===== TEXT COLOR PER THEME ===== */
+:root:not([data-theme="light"]){ --text:#ffffff; --text-dim:rgba(255,255,255,0.75); --text-faint:rgba(255,255,255,0.5); }
+:root[data-theme="light"]{ --text:#000000; --text-dim:rgba(0,0,0,0.75); --text-faint:rgba(0,0,0,0.6); }
+.footer-text{ color:var(--text-dim) !important; }
+#chatInput{ color:var(--text) !important; }
+
+/* ===== MOTION + LOADING ===== */
+@keyframes rise{ from{ opacity:0; transform:translateY(16px);} to{ opacity:1; transform:none;} }
+@keyframes spin{ to{ transform:rotate(360deg);} }
+button:active:not(:disabled){ scale:0.97; }
+button.is-busy{ opacity:0.75; cursor:progress; }
+button.is-busy::before{ content:''; display:inline-block; width:11px; height:11px; margin-right:8px; vertical-align:-1px; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; animation:spin 0.7s linear infinite; }
+
+.hero > *{ animation:rise 0.6s ease backwards; }
+.hero > h1{ animation-delay:0.1s; }
+.hero > .hero-sub{ animation-delay:0.2s; }
+.hero > .status-bar{ animation-delay:0.3s; }
+.panel > .card{ animation:rise 0.6s 0.35s ease backwards; }
+.metric-card, .history-card, .compare-metric-card{ animation:rise 0.45s ease backwards; }
+.metric-card:nth-child(2), .history-card:nth-child(2), .compare-metric-card:nth-child(2){ animation-delay:0.07s; }
+.metric-card:nth-child(3), .history-card:nth-child(3){ animation-delay:0.14s; }
+.metric-card:nth-child(4){ animation-delay:0.21s; }
+.metric-card:nth-child(n+5){ animation-delay:0.28s; }
+.viz-word{ animation:rise 0.35s ease backwards; }
+.winner-banner{ animation:rise 0.5s ease; }
+
+/* ===== RESPONSIVE ===== */
+.history-text, .winner-sub, .trimmed-val, .response-text, .cmp-val{ overflow-wrap:anywhere; }
+.trimmed-content, .compare-grid > div{ min-width:0; }
+@media (max-width:760px){
+  .nav-inner{ flex-wrap:wrap; row-gap:12px; }
+  .nav-inner .theme-switch{ order:1; margin-left:auto; }
+  .nav-tabs{ order:2; display:flex; width:100%; margin:0; }
+  .nav-tab{ flex:1; padding:8px 4px; }
+  .logout-btn{ margin-left:0; }
+}
+@media (max-width:600px){
+  .wrap{ padding:0 14px; }
+  .hero{ padding:40px 0 24px; }
+  .status-bar{ gap:12px; margin-bottom:28px; }
+  .card{ padding:18px; }
+  .toggle-row{ flex-wrap:wrap; }
+  #chatInput{ flex-basis:100% !important; order:-1; min-height:38px; }
+  .btn-row .btn{ flex:1 1 130px; justify-content:center; }
+  .toast{ left:14px; right:14px; bottom:14px; }
+  .prompt-input, #chatInput{ font-size:16px !important; }
+}
+@media (hover:none), (pointer:coarse){
+  body{ cursor:auto; }
+  .cursor, .cursor-ring{ display:none; }
+}
+@media (prefers-reduced-motion: reduce){ *,*::before,*::after{ animation-duration:0.01ms !important; animation-delay:0s !important; animation-iteration-count:1 !important; transition:none !important; } }
+
+/* ===== 3D BUTTONS ===== */
+:is(.btn,.nav-tab,.copy-btn,.login-btn,.register-btn){
+    --depth:5px; --edge:rgba(0,120,170,0.65); --rx:0deg; --ry:0deg;
+    transform:perspective(500px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(0) !important;
+    box-shadow:0 var(--depth) 0 var(--edge), 0 calc(var(--depth) + 6px) 14px rgba(0,20,50,0.3) !important;
+    transition:transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s, color 0.2s !important;
+}
+:is(.nav-tab,.copy-btn){ --depth:3px; }
+.btn-danger, .logout-btn{ --edge:rgba(190,30,60,0.55); }
+:is(.btn,.nav-tab,.copy-btn,.login-btn,.register-btn):hover:not(:disabled){
+    transform:perspective(500px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-3px) !important;
+    box-shadow:0 calc(var(--depth) + 2px) 0 var(--edge), 0 calc(var(--depth) + 12px) 22px rgba(0,120,190,0.35) !important;
+}
+:is(.btn,.nav-tab,.copy-btn,.login-btn,.register-btn):active:not(:disabled){
+    transform:perspective(500px) translateY(var(--depth)) !important;
+    box-shadow:0 0 0 var(--edge), 0 2px 6px rgba(0,20,50,0.3) !important;
+}
+
+/* ===== 3D BACKGROUND (light mode only) ===== */
+.bg3d{ display:none; position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; perspective:800px; }
+:root[data-theme="light"] .bg3d{ display:block; }
+.floor{ position:absolute; left:-50%; bottom:-12%; width:200%; height:55%; transform-origin:50% 100%; transform:rotateX(68deg); overflow:hidden;
+    -webkit-mask-image:linear-gradient(transparent,#000 60%); mask-image:linear-gradient(transparent,#000 60%); }
+.floor::before{ content:''; position:absolute; inset:-60px 0 0; animation:floorMove 2.5s linear infinite;
+    background-image:linear-gradient(rgba(0,111,158,0.3) 1px,transparent 1px), linear-gradient(90deg,rgba(0,111,158,0.3) 1px,transparent 1px); background-size:60px 60px; }
+@keyframes floorMove{ to{ transform:translateY(60px);} }
+.cube{ position:absolute; width:var(--s); height:var(--s); transform-style:preserve-3d; animation:tumble var(--t) linear infinite; }
+.cube i{ position:absolute; inset:0; border:1.5px solid rgba(0,130,185,0.4); background:linear-gradient(135deg,rgba(0,200,255,0.16),rgba(140,90,255,0.12));
+    transform:rotateY(var(--y,0deg)) rotateX(var(--x,0deg)) translateZ(calc(var(--s) / 2)); }
+.cube i:nth-child(2){ --y:90deg; } .cube i:nth-child(3){ --y:180deg; } .cube i:nth-child(4){ --y:-90deg; }
+.cube i:nth-child(5){ --x:90deg; } .cube i:nth-child(6){ --x:-90deg; }
+@keyframes tumble{ from{ transform:translateY(0) rotateX(-20deg) rotateY(0);} 50%{ transform:translateY(-40px) rotateX(160deg) rotateY(180deg);} to{ transform:translateY(0) rotateX(340deg) rotateY(360deg);} }
+@media (max-width:600px){ .cube{ scale:0.6; } }
+
+/* ===== 3D BACKGROUND in dark mode too ===== */
+.bg3d{ display:block; }
+:root:not([data-theme="light"]) .cube i{ border-color:rgba(0,200,255,0.35); background:linear-gradient(135deg,rgba(0,200,255,0.09),rgba(157,92,255,0.08)); }
+:root:not([data-theme="light"]) .floor::before{ background-image:linear-gradient(rgba(0,200,255,0.22) 1px,transparent 1px), linear-gradient(90deg,rgba(0,200,255,0.22) 1px,transparent 1px); }
 </style>
+<script>
+try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}
+</script>
 </head>
 <body>
+
+<div class="bg3d" aria-hidden="true">
+  <div class="floor"></div>
+  <div class="cube" style="left:8%;top:18%;--s:70px;--t:22s"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="cube" style="left:84%;top:22%;--s:100px;--t:30s"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="cube" style="left:14%;top:68%;--s:110px;--t:34s"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="cube" style="left:78%;top:70%;--s:60px;--t:18s"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="cube" style="left:48%;top:6%;--s:40px;--t:26s"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="cube" style="left:92%;top:48%;--s:45px;--t:20s"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+
 
 <!-- Cursor -->
 <div class="cursor" id="cursor"></div>
@@ -720,6 +846,7 @@
     Logout
 </button>
       </div>
+      <button type="button" class="theme-switch" id="themeSwitch" role="switch" aria-label="Light mode" title="Switch light / dark mode"></button>
     </div>
   </div>
 </nav>
@@ -734,19 +861,10 @@
       <div class="line1">Optimize Every</div>
       <div class="line2">Token Intelligently</div>
     </h1>
-    <p class="hero-sub">Analyze prompt token importance, reduce LLM costs with edge trimming, and visualize semantic weight across your inputs.</p>
+    <p class="hero-sub">Smarter prompts, fewer tokens. Analyze, optimize and compare before you pay for a single extra word.</p>
     <div class="status-bar">
-      <div class="status-item"><div class="status-dot online"></div> Backend Active</div>
-      <div class="status-item"><div class="status-dot online"></div> Model Active</div>
       <div class="status-item"><div class="status-dot warn"></div> Edge Mode Available</div>
     </div>
-  </div>
-
-  <!-- API CONFIG -->
-  <div class="config-row">
-    <span class="config-label">API_URL</span>
-    <input class="config-input" id="apiUrl" value="http://localhost:8000" placeholder="http://localhost:8000" />
-    <div class="config-status" id="configStatus"></div>
   </div>
 
   <!-- ANALYZE PANEL -->
@@ -755,9 +873,9 @@
       <div class="card-label">Prompt Analysis Engine</div>
 
       <div class="input-wrapper">
-        <textarea class="prompt-input" id="analyzeInput" placeholder="Enter your prompt here. PromptIQ will analyze token importance, trim low-value tokens, and send the optimized input to the LLM..." oninput="updateCharCount(this,'analyzeCount')"></textarea>
+        <textarea class="prompt-input" id="analyzeInput" placeholder="Enter your prompt here..." oninput="updateCharCount(this,'analyzeCount')"></textarea>
         <!-- 🔥 NEW: Voice + AI Refiner -->
-<div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
+<div style="display:flex;gap:10px;margin-top:10px;padding-bottom:26px;flex-wrap:wrap;">
   <button class="btn btn-secondary" onclick="startVoice()" style="padding:8px 14px;font-size:0.7rem;">
     🎤 Voice
   </button>
@@ -777,7 +895,7 @@
         <div class="toggle on" id="edgeModeToggle" onclick="toggleEdgeMode()"></div>
         <span class="toggle-label">Edge Mode</span>
         <span class="toggle-badge" id="edgeModeLabel">ON</span>
-        <span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-faint);margin-left:8px;">— Strips low-importance tokens before LLM call</span>
+        <span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-faint);margin-left:8px;">  (Strips low-importance tokens before LLM call)</span>
       </div>
 
       <div class="btn-row">
@@ -786,6 +904,9 @@
         </button>
         <button class="btn btn-secondary" onclick="downloadReport()">
           ↓ REPORT
+        </button>
+        <button class="btn btn-secondary" onclick="downloadResponse()">
+          ↓ RESPONSE
         </button>
         <button class="btn btn-danger" onclick="clearAnalyze()">
           ✕ CLEAR
@@ -823,7 +944,10 @@
 
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
         <div class="latency-tag" id="latencyTag"></div>
-        <button class="btn btn-secondary" onclick="downloadReport()" style="padding:10px 20px;font-size:0.7rem;">↓ Export PDF Report</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;">
+          <button class="btn btn-secondary" onclick="downloadResponse()" style="padding:10px 20px;font-size:0.7rem;">↓ Export Response PDF</button>
+          <button class="btn btn-secondary" onclick="downloadReport()" style="padding:10px 20px;font-size:0.7rem;">↓ Export PDF Report</button>
+        </div>
       </div>
     </div>
   </div>
@@ -851,6 +975,7 @@
       <div class="btn-row" style="margin-top:16px;">
         <button class="btn btn-primary" onclick="runCompare()">⚔ RUN COMPARISON</button>
         <button class="btn btn-danger" onclick="clearCompare()">✕ CLEAR</button>
+        <button class="btn btn-primary" onclick="downloadComparison()">↓ DOWNLOAD REPORT</button>
       </div>
       <div class="loader" id="compareLoader">
         <div class="loader-bar"></div>
@@ -894,7 +1019,7 @@
 
 <footer>
   <div class="wrap">
-    PROMPTIQ &nbsp;—&nbsp; EDGE-HYBRID LLM ANALYSIS &nbsp;|&nbsp; BUILT WITH FASTAPI × SKLEARN
+    PROMPTIQ &nbsp;—&nbsp; EDGE-HYBRID LLM ANALYSIS &nbsp;
   </div>
 </footer>
 
@@ -933,9 +1058,7 @@
     l.textContent = edgeMode ? 'ON' : 'OFF';
   }
 
-  function getApiUrl() {
-    return document.getElementById('apiUrl').value.replace(/\/$/, '');
-  }
+  const API = "http://localhost:8000";
 
   function updateCharCount(el, countId) {
     document.getElementById(countId).textContent = el.value.length + ' chars';
@@ -973,16 +1096,20 @@
     document.getElementById(id).classList.remove('show');
   }
 
+  // the answer currently on screen, used by the Response PDF button
+  let lastResult = null;
+
   // Analyze
   async function runAnalyze() {
     const prompt = document.getElementById('analyzeInput').value.trim();
     if (!prompt) { showToast('Please enter a prompt.', true); return; }
     
+    lastResult = null;
     const iv = startLoader('analyzeLoader');
     document.getElementById('analyzeResults').classList.remove('show');
 
     try {
-      const res = await fetch(getApiUrl() + '/analyze', {
+      const res = await fetch(API + '/analyze', {
         method: 'POST',
         headers: {
   "Content-Type": "application/json",
@@ -1060,11 +1187,12 @@ if (data.error === "Unauthorized") {
     `;
 
     // Trimmed prompt
+    const sentTrimmed = edgeMode;
     document.getElementById('trimmedBox').innerHTML = `
       <div class="trimmed-icon">⚡</div>
       <div class="trimmed-content">
-        <div class="trimmed-key">Optimized Prompt (Sent to LLM)</div>
-        <div class="trimmed-val">${escHtml(a.trimmed_prompt)}</div>
+        <div class="trimmed-key">${sentTrimmed ? 'Optimized Prompt (Sent to LLM)' : 'Your Prompt (Sent to LLM)'}</div>
+        <div class="trimmed-val">${escHtml(sentTrimmed ? a.trimmed_prompt : document.getElementById('analyzeInput').value.trim())}</div>
       </div>
     `;
 
@@ -1077,16 +1205,74 @@ if (data.error === "Unauthorized") {
     document.getElementById('responseBox').innerHTML = `
       <div class="response-header">
         <div class="response-label">LLM Response</div>
-        <button class="copy-btn" onclick="copyText(${JSON.stringify(data.response)})">COPY</button>
+        <button class="copy-btn">COPY</button>
       </div>
       <div class="response-text">${escHtml(data.response)}</div>
     `;
+
+    document.querySelector('#responseBox .copy-btn').onclick = () => copyText(data.response);
+
+    lastResult = { prompt: document.getElementById('analyzeInput').value.trim(), response: data.response || '' };
 
     // Latency
     document.getElementById('latencyTag').textContent = `${data.latency}s round-trip`;
 
     document.getElementById('analyzeResults').classList.add('show');
+    fitMetrics();
     showToast('✓ Analysis complete');
+  }
+
+  // Shrink only the numbers that are wider than their box
+  function fitMetrics() {
+    document.querySelectorAll('.metric-val').forEach(el => {
+      el.style.fontSize = '';
+      let size = parseFloat(getComputedStyle(el).fontSize);
+      while (el.scrollWidth > el.clientWidth && size > 10) {
+        el.style.fontSize = (--size) + 'px';
+      }
+    });
+  }
+  window.addEventListener('resize', fitMetrics);
+
+  // Download only the LLM response as a PDF
+  async function downloadResponse() {
+    if (!lastResult || !lastResult.response) {
+      showToast("Run Analyze first", true);
+      return;
+    }
+
+    try {
+      const res = await fetch(API + '/download-response', {
+        method: 'POST',
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + localStorage.getItem("token")
+        },
+        body: JSON.stringify(lastResult)
+      });
+
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+
+      // an expired login comes back as JSON, not as a PDF
+      if ((res.headers.get("content-type") || "").includes("application/json")) {
+        localStorage.removeItem("token");
+        window.location.href = "login.html";
+        return;
+      }
+
+      const url = URL.createObjectURL(await res.blob());
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "PromptIQ_Response.pdf";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      showToast("📄 Response downloaded");
+    } catch (e) {
+      showToast("Download failed", true);
+    }
   }
 
   // Download report
@@ -1099,7 +1285,7 @@ async function downloadReport() {
     }
 
     try {
-        const res = await fetch(getApiUrl() + '/download-report', {
+        const res = await fetch(API + '/download-report', {
             method: 'POST',
             headers: {
                 "Content-Type": "application/json",
@@ -1111,6 +1297,15 @@ async function downloadReport() {
         // ⚠️ HANDLE UNAUTHORIZED (NO JSON HERE)
         if (res.status === 401) {
             showToast("Session expired. Login again.", true);
+            localStorage.removeItem("token");
+            window.location.href = "login.html";
+            return;
+        }
+
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+
+        // the backend reports an expired login as JSON, not as status 401
+        if ((res.headers.get("content-type") || "").includes("application/json")) {
             localStorage.removeItem("token");
             window.location.href = "login.html";
             return;
@@ -1134,17 +1329,61 @@ async function downloadReport() {
     }
 }
 
+  // Download the comparison as a PDF
+  let lastCompare = null;
+
+  async function downloadComparison() {
+    if (!lastCompare) {
+      showToast("Run Comparison first", true);
+      return;
+    }
+
+    try {
+      const res = await fetch(API + '/download-comparison', {
+        method: 'POST',
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + localStorage.getItem("token")
+        },
+        body: JSON.stringify(lastCompare)
+      });
+
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+
+      // an expired login comes back as JSON, not as a PDF
+      if ((res.headers.get("content-type") || "").includes("application/json")) {
+        localStorage.removeItem("token");
+        window.location.href = "login.html";
+        return;
+      }
+
+      const url = URL.createObjectURL(await res.blob());
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "PromptIQ_Comparison_Report.pdf";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      showToast("📄 Report downloaded");
+    } catch (e) {
+      showToast("Download failed", true);
+    }
+  }
+
   // Compare
   async function runCompare() {
     const p1 = document.getElementById('cmpInput1').value.trim();
     const p2 = document.getElementById('cmpInput2').value.trim();
     if (!p1 || !p2) { showToast('Enter both prompts.', true); return; }
 
+    lastCompare = null;
     const iv = startLoader('compareLoader');
     document.getElementById('compareResult').classList.remove('show');
 
     try {
-      const res = await fetch(getApiUrl() + '/compare', {
+      const res = await fetch(API + '/compare', {
         method: 'POST',
         headers: {
   "Content-Type": "application/json",
@@ -1170,13 +1409,21 @@ if (data.error === "Unauthorized") {
   }
 
   function renderCompare(data, p1, p2) {
+    lastCompare = { prompt1: p1, prompt2: p2, data };
     const winner = data.result.winner;
     const isP1 = winner === 'Prompt 1';
+    const isP2 = winner === 'Prompt 2';
+    const r = data.result;
+    const list = words => words.length ? escHtml(words.join(', ')) : 'none';
 
     document.getElementById('winnerBanner').innerHTML = `
       <div class="winner-label">Most Efficient</div>
       <div class="winner-name">${winner}</div>
-      <div class="winner-sub">${isP1 ? 'Prompt 1 uses fewer tokens' : 'Prompt 2 uses fewer tokens'}</div>
+      <div class="winner-sub">${escHtml(r.reason)}</div>
+      <div class="winner-sub">Meaning match: ${r.meaning_score === null ? 'not checked' : r.meaning_score + '%'} — ${escHtml(r.explanation)}</div>
+      <div class="winner-sub">Shared words: ${list(r.shared_words)}</div>
+      <div class="winner-sub">Only in Prompt 1: ${list(r.only_prompt1)}</div>
+      <div class="winner-sub">Only in Prompt 2: ${list(r.only_prompt2)}</div>
     `;
 
     // ✅ FIXED HERE
@@ -1192,6 +1439,7 @@ if (data.error === "Unauthorized") {
         </div>
 
         ${[
+          ['Words', data.result.word_counts[label === 'Prompt 1' ? 0 : 1]],
           ['Prompt Tokens', m.prompt_tokens ?? 0],
           ['Final Tokens', m.final_tokens ?? 0],
           ['Response Tokens', m.response_tokens ?? 0],
@@ -1211,7 +1459,7 @@ if (data.error === "Unauthorized") {
 
     document.getElementById('compareCards').innerHTML =
       renderCard(m1, 'Prompt 1', isP1) +
-      renderCard(m2, 'Prompt 2', !isP1);
+      renderCard(m2, 'Prompt 2', isP2);
 
     document.getElementById('compareResult').classList.add('show');
 
@@ -1219,12 +1467,14 @@ if (data.error === "Unauthorized") {
 }
 
   function clearAnalyze() {
+    lastResult = null;
     document.getElementById('analyzeInput').value = '';
     document.getElementById('analyzeCount').textContent = '0 chars';
     document.getElementById('analyzeResults').classList.remove('show');
   }
 
   function clearCompare() {
+    lastCompare = null;
     ['cmpInput1','cmpInput2'].forEach(id => document.getElementById(id).value = '');
     ['cmpCount1','cmpCount2'].forEach(id => document.getElementById(id).textContent = '0 chars');
     document.getElementById('compareResult').classList.remove('show');
@@ -1239,7 +1489,7 @@ async function loadHistory() {
     try {
 
         const res = await fetch(
-            getApiUrl() + "/history",
+            API + "/history",
             {
                 method: "GET",
                 headers: {
@@ -1358,6 +1608,54 @@ function logout() {
   });
 // ================= NEW FEATURES =================
 
+// 🤖 AI PROMPT REFINER
+async function refinePrompt() {
+    const input = document.getElementById("analyzeInput");
+
+    // use the small box, or the main prompt if the small box is empty
+    const prompt = document.getElementById("chatInput").value.trim() || input.value.trim();
+
+    if (!prompt) {
+        showToast("Enter text to refine", true);
+        return;
+    }
+
+    try {
+        showToast("Refining...");
+
+        const res = await fetch(API + "/refine", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + localStorage.getItem("token")
+            },
+            body: JSON.stringify({ prompt })
+        });
+
+        if (!res.ok) throw new Error("Server error");
+
+        const data = await res.json();
+
+        if (data.error === "Unauthorized") {
+            localStorage.removeItem("token");
+            window.location.href = "login.html";
+            return;
+        }
+
+        if (!data.refined_prompt) {
+            showToast("Refine failed. Check the backend terminal.", true);
+            return;
+        }
+
+        input.value = data.refined_prompt;
+        updateCharCount(input, "analyzeCount");
+        showToast("✨ Prompt refined");
+
+    } catch (e) {
+        showToast("Backend not running", true);
+    }
+}
+
 // 🎤 SPEECH TO TEXT
 function startVoice() {
     try {
@@ -1380,39 +1678,56 @@ function startVoice() {
     }
 }
 
-// 🤖 AI PROMPT REFINER
-async function refinePrompt() {
-    const prompt = document.getElementById("chatInput").value;
-
-    if (!prompt) {
-        showToast("Enter text to refine", true);
-        return;
+</script>
+<script>
+(function () {
+    const root = document.documentElement;
+    const sw = document.getElementById("themeSwitch");
+    const sync = () => sw.setAttribute("aria-checked", root.dataset.theme === "light");
+    sw.addEventListener("click", () => {
+        const light = root.dataset.theme !== "light";
+        if (light) root.dataset.theme = "light"; else delete root.dataset.theme;
+        try { localStorage.setItem("theme", light ? "light" : "dark"); } catch (e) {}
+        sync();
+    });
+    sync();
+})();
+</script>
+<script>
+// Loading state on buttons, and no double requests
+['runAnalyze', 'runCompare', 'downloadReport', 'downloadResponse', 'downloadComparison', 'loadHistory'].forEach(name => {
+  const run = window[name];
+  let busy = false;
+  window[name] = async function () {
+    if (busy) return;
+    busy = true;
+    const buttons = document.querySelectorAll('button[onclick^="' + name + '("]');
+    buttons.forEach(b => { b.disabled = true; b.classList.add('is-busy'); });
+    try { await run(); }
+    finally {
+      busy = false;
+      buttons.forEach(b => { b.disabled = false; b.classList.remove('is-busy'); });
     }
-
-    try {
-        const res = await fetch(getApiUrl() + "/refine", {
-            method: "POST",
-            headers: {
-  "Content-Type": "application/json",
-  "Authorization": "Bearer " + localStorage.getItem("token")
-},
-            body: JSON.stringify({ prompt: prompt })
-        });
-
-        if (!res.ok) throw new Error("Server error");
-
-        const data = await res.json();
-
-if (data.error === "Unauthorized") {
-  localStorage.removeItem("token");
-  window.location.href = "login.html";
-  return;
-}
-
-    } catch (e) {
-        showToast("Backend not running", true);
-    }
-}
+  };
+});
+</script>
+<script>
+// 3D tilt: buttons lean toward the pointer
+(function () {
+    const sel = ".btn,.nav-tab,.copy-btn,.login-btn,.register-btn";
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.addEventListener("pointermove", e => {
+        const b = e.target.closest(sel);
+        if (!b || b.disabled) return;
+        const r = b.getBoundingClientRect();
+        b.style.setProperty("--ry", ((e.clientX - r.left) / r.width - 0.5) * 24 + "deg");
+        b.style.setProperty("--rx", (0.5 - (e.clientY - r.top) / r.height) * 24 + "deg");
+    });
+    document.addEventListener("pointerout", e => {
+        const b = e.target.closest(sel);
+        if (b && !b.contains(e.relatedTarget)) { b.style.removeProperty("--rx"); b.style.removeProperty("--ry"); }
+    });
+})();
 </script>
 </body>
 </html>
